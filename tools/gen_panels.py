@@ -33,7 +33,7 @@ STACK = [
     ('Frontend', C['purple'], ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js / R3F', 'Framer Motion', 'Recharts']),
     ('Backend', C['blue'], ['Node.js', 'Express', 'FastAPI', 'Flask', 'Prisma', 'Zod', 'JWT auth']),
     ('Data', '#5B8CFF', ['PostgreSQL', 'Supabase', 'SQLAlchemy', 'Drizzle', 'Row Level Security']),
-    ('AI / ML', C['cyan'], ['LLM evaluation', 'Ollama', 'OpenAI API', 'Vercel AI SDK', 'OpenCV', 'face_recognition']),
+    ('AI / ML', C['cyan'], ['LLM evaluation', 'Ollama', 'OpenAI API', 'OpenCV', 'face_recognition']),
     ('Ship it', C['violet'], ['Git & GitHub', 'Vercel', 'Render', 'Docker', 'Python · Java · SQL']),
 ]
 colw = (W - 64) / len(STACK)

@@ -11,7 +11,7 @@ PROJ = [
     ('judgetrust', 'JudgeTrust', 'Tests LLM answers, and how far the LLM judges grading them can be trusted.',
      ['FastAPI', 'React', 'Ollama', 'SQLAlchemy'], 'Live'),
     ('stayiq', 'StayIQ', 'Guests ask once; the right hotel team gets it live and managers see the numbers.',
-     ['Next.js', 'Supabase', 'Three.js', 'AI SDK'], 'Live'),
+     ['Next.js', 'Supabase', 'Three.js', 'Postgres RLS'], 'Live'),
     ('nmc', 'NMC Kumbh 2027', 'Tender, budget and project workflow for Kumbh Mela infrastructure works.',
      ['Express', 'Prisma', 'PostgreSQL', 'React'], 'Live'),
     ('kalsepakka', 'Kal Se Pakka', 'A max heap picks your next task, and every postponement is logged.',

@@ -6,7 +6,7 @@ I build complete web products — the interface, the API, the database behind it
 
 <img src="assets/title-stack.svg" width="100%" alt="Stack"/>
 
-<p align="center"><img src="assets/stack.svg" width="100%" alt="Frontend: React, Next.js, TypeScript, Tailwind CSS, Three.js, Framer Motion, Recharts. Backend: Node.js, Express, FastAPI, Flask, Prisma, Zod, JWT auth. Data: PostgreSQL, Supabase, SQLAlchemy, Drizzle, Row Level Security. AI/ML: LLM evaluation, Ollama, OpenAI API, Vercel AI SDK, OpenCV, face_recognition. Shipping: Git, Vercel, Render, Docker; Python, Java, SQL."/></p>
+<p align="center"><img src="assets/stack.svg" width="100%" alt="Frontend: React, Next.js, TypeScript, Tailwind CSS, Three.js, Framer Motion, Recharts. Backend: Node.js, Express, FastAPI, Flask, Prisma, Zod, JWT auth. Data: PostgreSQL, Supabase, SQLAlchemy, Drizzle, Row Level Security. AI/ML: LLM evaluation, Ollama, OpenAI API, OpenCV, face_recognition. Shipping: Git, Vercel, Render, Docker; Python, Java, SQL."/></p>
 
 <img src="assets/title-work.svg" width="100%" alt="Selected work"/>
 
