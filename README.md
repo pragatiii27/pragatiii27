@@ -52,3 +52,12 @@ I build complete web products — the interface, the API, the database behind it
 <img src="assets/title-now.svg" width="100%" alt="Right now"/>
 
 <p align="center"><img src="assets/now.svg" width="100%" alt="Building JudgeTrust; practising DSA in Java; exploring Three.js; shipping full-stack apps to Vercel and Render."/></p>
+
+<img src="assets/title-contact.svg" width="100%" alt="Say hi"/>
+
+<p align="center">
+  <a href="mailto:pragatisuryawanshi2707@gmail.com"><img src="https://img.shields.io/badge/Email-pragatisuryawanshi2707%40gmail.com-8B5CF6?style=flat-square&labelColor=0E0C18" alt="Email pragatisuryawanshi2707@gmail.com"/></a>
+  <a href="https://www.linkedin.com/in/pragatii27"><img src="https://img.shields.io/badge/LinkedIn-pragatii27-3D6BFF?style=flat-square&labelColor=0E0C18" alt="LinkedIn"/></a>
+  <a href="https://pragati-portfolio-pink.vercel.app"><img src="https://img.shields.io/badge/Portfolio-live-22D3EE?style=flat-square&labelColor=0E0C18" alt="Portfolio"/></a>
+</p>
+<p align="center"><sub>B.Tech Computer Engineering · K. K. Wagh Institute of Engineering Education and Research · 2028</sub></p>
