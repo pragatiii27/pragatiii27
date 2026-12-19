@@ -16,8 +16,8 @@ PROJ = [
      ['Express', 'Prisma', 'PostgreSQL', 'React'], 'Live'),
     ('kalsepakka', 'Kal Se Pakka', 'A max heap picks your next task, and every postponement is logged.',
      ['React', 'Supabase', 'Max heap', 'Recharts'], 'Live'),
-    ('krishisaathi', 'KrishiSaathi', 'Crop suggestions and a farming chatbot in English, Hindi and Marathi.',
-     ['React', 'Express', 'OpenAI', 'Zod'], 'Live'),
+    ('wildguard', 'WildGuard', 'A Raspberry Pi spots wild animals at the farm edge and sounds an alarm.',
+     ['Raspberry Pi', 'MobileNetV2', 'Flask', 'OpenCV'], 'IoT'),
     ('luna', 'Luna', 'A calm personal planner and journal: a little plan, a lighter mind.',
      ['React', 'Vite'], 'Live'),
 ]

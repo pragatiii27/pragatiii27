@@ -33,11 +33,11 @@ I build complete web products — the interface, the API, the database behind it
 </p>
 
 <p align="center">
-  <a href="https://github.com/pragatiii27/KrishiSaathi"><img src="assets/cards/krishisaathi.svg" width="49%" alt="KrishiSaathi"/></a>
+  <a href="https://github.com/pragatiii27/wildguard"><img src="assets/cards/wildguard.svg" width="49%" alt="WildGuard"/></a>
   <a href="https://github.com/pragatiii27/Luna"><img src="assets/cards/luna.svg" width="49%" alt="Luna"/></a>
 </p>
 <p align="center">
-  <a href="https://krishisaathi-jbro.onrender.com/">KrishiSaathi live</a> · <a href="https://github.com/pragatiii27/KrishiSaathi">code</a>
+  WildGuard runs on a Pi · <a href="https://github.com/pragatiii27/wildguard">code</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://luna-mypersonalspace.vercel.app">Luna live</a> · <a href="https://github.com/pragatiii27/Luna">code</a>
 </p>
