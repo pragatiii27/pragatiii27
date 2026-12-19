@@ -27,7 +27,7 @@ I build complete web products — the interface, the API, the database behind it
 <p align="center">
   <a href="https://nmc-kumbh-management-system-1.onrender.com">NMC Kumbh live</a> · <a href="https://github.com/pragatiii27/nmc-kumbh-management-system">code</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://github.com/pragatiii27/kal-se-pakka">Kal Se Pakka code</a>
+  <a href="https://kal-se-pakka-ashen.vercel.app">Kal Se Pakka live</a> · <a href="https://github.com/pragatiii27/kal-se-pakka">code</a>
 </p>
 
 <p align="center">

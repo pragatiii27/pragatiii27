@@ -15,7 +15,7 @@ PROJ = [
     ('nmc', 'NMC Kumbh 2027', 'Tender, budget and project workflow for Kumbh Mela infrastructure works.',
      ['Express', 'Prisma', 'PostgreSQL', 'React'], 'Live'),
     ('kalsepakka', 'Kal Se Pakka', 'A max heap picks your next task, and every postponement is logged.',
-     ['React', 'Supabase', 'Max heap', 'Recharts'], 'Code'),
+     ['React', 'Supabase', 'Max heap', 'Recharts'], 'Live'),
     ('krishisaathi', 'KrishiSaathi', 'Crop suggestions and a farming chatbot in English, Hindi and Marathi.',
      ['React', 'Express', 'OpenAI', 'Zod'], 'Live'),
     ('luna', 'Luna', 'A calm personal planner and journal: a little plan, a lighter mind.',
