@@ -4,6 +4,8 @@
 
 I build complete web products — the interface, the API, the database behind it, and lately the AI parts too. Most of what's below is live: a hotel request platform, a tender-and-budget system for Kumbh Mela works, and a tool that checks whether LLM judges can be trusted.
 
+**Portfolio:** [pragati-portfolio-pink.vercel.app](https://pragati-portfolio-pink.vercel.app) — every project as a case study, with live demos.
+
 <img src="assets/title-stack.svg" width="100%" alt="Stack"/>
 
 <p align="center"><img src="assets/stack.svg" width="100%" alt="Frontend: React, Next.js, TypeScript, Tailwind CSS, Three.js, Framer Motion, Recharts. Backend: Node.js, Express, FastAPI, Flask, Prisma, Zod, JWT auth. Data: PostgreSQL, Supabase, SQLAlchemy, Drizzle, Row Level Security. AI/ML: LLM evaluation, Ollama, OpenAI API, OpenCV, face_recognition. Shipping: Git, Vercel, Render, Docker; Python, Java, SQL."/></p>
