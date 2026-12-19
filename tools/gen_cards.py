@@ -1,45 +1,65 @@
-"""Builds the project cards shown on the GitHub profile (assets/cards/*.png)."""
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-F='/usr/share/fonts/opentype/inter/'
-S=2  # draw at 2x, then downscale for smooth edges
-W,H=900,640
-def font(n,s): return ImageFont.truetype(F+n,s*S)
-PROJ=[
- ('judgetrust','JudgeTrust','Tests LLM answers — and the LLM judges grading them.','Python · FastAPI · React · Ollama',True,'/home/claude/portfolio/public/projects/judgetrust.webp'),
- ('stayiq','StayIQ','Guests ask once. The right hotel team gets it live.','Next.js · Supabase · Three.js',True,'/home/claude/portfolio/public/projects/stayiq.webp'),
- ('nmc','NMC Kumbh 2027','Tenders, budgets and projects for Kumbh Mela works.','Express · Prisma · PostgreSQL · React',False,'/tmp/nmc_proj.jpg'),
- ('krishisaathi','KrishiSaathi','Crop advice for farmers in English, Hindi and Marathi.','React · Express · OpenAI',True,'/home/claude/portfolio/public/projects/krishisaathi.webp'),
- ('kalsepakka','Kal Se Pakka','A max heap picks your next task. Delays get logged.','React · Supabase · DSA',False,'/home/claude/portfolio/public/projects/kal-se-pakka.webp'),
- ('luna','Luna','A calm planner and journal. A little plan, a lighter mind.','React · Vite',True,'/home/claude/portfolio/public/projects/luna.webp'),
+"""Project cards for the profile: real screenshot + name + one line + tech tags, as SVG with embedded fonts."""
+import base64, io, os
+from PIL import Image
+from kit import C, font_css, gradient_defs, t
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'cards')
+os.makedirs(OUT, exist_ok=True)
+SHOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots')
+W, H = 900, 580
+PROJ = [
+    ('judgetrust', 'JudgeTrust', 'Tests LLM answers, and how far the LLM judges grading them can be trusted.',
+     ['FastAPI', 'React', 'Ollama', 'SQLAlchemy'], 'Live'),
+    ('stayiq', 'StayIQ', 'Guests ask once; the right hotel team gets it live and managers see the numbers.',
+     ['Next.js', 'Supabase', 'Three.js', 'AI SDK'], 'Live'),
+    ('nmc', 'NMC Kumbh 2027', 'Tender, budget and project workflow for Kumbh Mela infrastructure works.',
+     ['Express', 'Prisma', 'PostgreSQL', 'React'], 'Live'),
+    ('kalsepakka', 'Kal Se Pakka', 'A max heap picks your next task, and every postponement is logged.',
+     ['React', 'Supabase', 'Max heap', 'Recharts'], 'Code'),
+    ('krishisaathi', 'KrishiSaathi', 'Crop suggestions and a farming chatbot in English, Hindi and Marathi.',
+     ['React', 'Express', 'OpenAI', 'Zod'], 'Live'),
+    ('luna', 'Luna', 'A calm personal planner and journal: a little plan, a lighter mind.',
+     ['React', 'Vite'], 'Live'),
 ]
-def rounded(size,r):
-    m=Image.new('L',size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,size[0]-1,size[1]-1),r,fill=255); return m
-for slug,name,line,tech,live,img in PROJ:
-    c=Image.new('RGBA',(W*S,H*S),(0,0,0,0))
-    card=Image.new('RGBA',(W*S,H*S),(10,11,15,255))
-    d=ImageDraw.Draw(card)
-    # soft blue glow behind the shot
-    g=Image.new('RGBA',(W*S,H*S),(0,0,0,0)); gd=ImageDraw.Draw(g)
-    gd.ellipse((W*S*0.15,-H*S*0.25,W*S*0.85,H*S*0.55),fill=(143,168,255,60)); g=g.filter(ImageFilter.GaussianBlur(60*S))
-    card=Image.alpha_composite(card,g); d=ImageDraw.Draw(card)
-    pad=28*S; sw=W*S-2*pad; sh=int(sw*0.5)
-    shot=Image.open(img).convert('RGB'); r=shot.width/shot.height
-    if r>sw/sh: nw=int(shot.height*sw/sh); shot=shot.crop(((shot.width-nw)//2,0,(shot.width-nw)//2+nw,shot.height))
-    else: nh=int(shot.width*sh/sw); shot=shot.crop((0,0,shot.width,nh))
-    shot=shot.resize((sw,sh),Image.LANCZOS)
-    card.paste(shot,(pad,pad),rounded((sw,sh),14*S))
-    d.rounded_rectangle((pad,pad,pad+sw-1,pad+sh-1),14*S,outline=(255,255,255,28),width=1*S)
-    y=pad+sh+30*S
-    d.text((pad,y),name,font=font('InterDisplay-Bold.otf',38),fill=(236,238,244))
-    if live:
-        f=font('Inter-SemiBold.otf',16); tw=d.textlength('LIVE',font=f)
-        x1=W*S-pad; x0=x1-tw-36*S
-        d.rounded_rectangle((x0,y+8*S,x1,y+38*S),15*S,fill=(143,168,255,40),outline=(143,168,255,150),width=1*S)
-        d.ellipse((x0+12*S,y+19*S,x0+20*S,y+27*S),fill=(143,168,255))
-        d.text((x0+26*S,y+12*S),'LIVE',font=f,fill=(200,212,255))
-    d.text((pad,y+56*S),line,font=font('Inter-Regular.otf',22),fill=(174,179,194))
-    d.text((pad,y+98*S),tech,font=font('Inter-Medium.otf',17),fill=(143,168,255))
-    m=rounded((W*S,H*S),22*S); c.paste(card,(0,0),m)
-    ImageDraw.Draw(c).rounded_rectangle((0,0,W*S-1,H*S-1),22*S,outline=(255,255,255,30),width=1*S)
-    c.resize((W,H),Image.LANCZOS).save(f'/home/claude/profile/assets/cards/{slug}.png')
-print('ok')
+
+
+def shot_b64(slug, w, h):
+    src = os.path.join(SHOTS, slug + '.jpg')
+    im = Image.open(src).convert('RGB')
+    r = im.width / im.height
+    if r > w / h:
+        nw = int(im.height * w / h); im = im.crop(((im.width - nw) // 2, 0, (im.width - nw) // 2 + nw, im.height))
+    else:
+        im = im.crop((0, 0, im.width, int(im.width * h / w)))
+    im = im.resize((w * 2 // 2 * 1, h), Image.LANCZOS) if False else im.resize((int(w * 1.6), int(h * 1.6)), Image.LANCZOS)
+    buf = io.BytesIO(); im.save(buf, 'JPEG', quality=78)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+for slug, name, line, tags, status in PROJ:
+    pad = 26; sw = W - 2 * pad; sh = 360
+    tagx, chips = pad, []
+    for tg in tags:
+        tw = 12 + len(tg) * 8.3
+        chips.append(f'<rect x="{tagx}" y="{H - 66}" width="{tw:.0f}" height="30" rx="15" fill="{C["line"]}" fill-opacity=".7"/>'
+                     f'<text x="{tagx + tw / 2:.0f}" y="{H - 46}" text-anchor="middle" class="b" font-size="14" fill="{C["violet"]}">{t(tg)}</text>')
+        tagx += tw + 8
+    live = status == 'Live'
+    sc = C['cyan'] if live else C['muted']
+    st = (f'<rect x="{W - pad - 86}" y="{pad + sh + 30}" width="86" height="30" rx="15" fill="{sc}" fill-opacity=".12" stroke="{sc}" stroke-opacity=".6"/>'
+          f'<circle cx="{W - pad - 68}" cy="{pad + sh + 45}" r="4" fill="{sc}">' +
+          ('<animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/>' if live else '') +
+          f'</circle><text x="{W - pad - 56}" y="{pad + sh + 50}" class="b" font-weight="600" font-size="14" fill="{sc}">{"Live" if live else "Code"}</text>')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{t(name)}: {t(line)}">
+{font_css({'display': name, 'body': line + ''.join(tags) + 'LiveCode', 'body-bold': 'LiveCode'})}
+<defs>{gradient_defs()}<clipPath id="c"><rect width="{W}" height="{H}" rx="22"/></clipPath><clipPath id="s"><rect x="{pad}" y="{pad}" width="{sw}" height="{sh}" rx="14"/></clipPath>
+<radialGradient id="g" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="{C['purple']}" stop-opacity=".35"/><stop offset="1" stop-color="{C['purple']}" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{C['panel']}"/><rect width="{W}" height="{H}" fill="url(#g)"/>
+<image x="{pad}" y="{pad}" width="{sw}" height="{sh}" preserveAspectRatio="xMidYMin slice" clip-path="url(#s)" href="data:image/jpeg;base64,{shot_b64(slug, sw, sh)}"/>
+<rect x="{pad + .5}" y="{pad + .5}" width="{sw - 1}" height="{sh - 1}" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<rect x="0" y="{H - 3}" width="{W}" height="3" fill="url(#brand)"/>
+<text x="{pad}" y="{pad + sh + 54}" class="d" font-weight="800" font-size="30" fill="{C['text']}">{t(name)}</text>
+<text x="{pad}" y="{pad + sh + 94}" class="b" font-size="18" fill="{C['muted']}">{t(line)}</text>
+{st}{''.join(chips)}</g><rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="{C['line']}"/></svg>'''
+    open(os.path.join(OUT, slug + '.svg'), 'w').write(svg)
+    print(slug, os.path.getsize(os.path.join(OUT, slug + '.svg')) // 1024, 'KB')

@@ -1,31 +1,52 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Pragati Suryawanshi — aspiring AI/ML engineer" />
+  <img src="assets/header.svg" width="100%" alt="Pragati Suryawanshi — Full-Stack Developer. React, Node, Python, PostgreSQL, AI/ML. B.Tech Computer Engineering, 2028." />
+</p>
+
+I build complete web products — the interface, the API, the database behind it, and lately the AI parts too. Most of what's below is live: a hotel request platform, a tender-and-budget system for Kumbh Mela works, and a tool that checks whether LLM judges can be trusted.
+
+<img src="assets/title-stack.svg" width="100%" alt="Stack"/>
+
+<p align="center"><img src="assets/stack.svg" width="100%" alt="Frontend: React, Next.js, TypeScript, Tailwind CSS, Three.js, Framer Motion, Recharts. Backend: Node.js, Express, FastAPI, Flask, Prisma, Zod, JWT auth. Data: PostgreSQL, Supabase, SQLAlchemy, Drizzle, Row Level Security. AI/ML: LLM evaluation, Ollama, OpenAI API, Vercel AI SDK, OpenCV, face_recognition. Shipping: Git, Vercel, Render, Docker; Python, Java, SQL."/></p>
+
+<img src="assets/title-work.svg" width="100%" alt="Selected work"/>
+
+<p align="center">
+  <a href="https://github.com/pragatiii27/judgetrust"><img src="assets/cards/judgetrust.svg" width="49%" alt="JudgeTrust"/></a>
+  <a href="https://github.com/pragatiii27/StayIQ"><img src="assets/cards/stayiq.svg" width="49%" alt="StayIQ"/></a>
+</p>
+<p align="center">
+  <a href="https://judgetrust.vercel.app">JudgeTrust live</a> · <a href="https://github.com/pragatiii27/judgetrust">code</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://stay-iq-five.vercel.app">StayIQ live</a> · <a href="https://github.com/pragatiii27/StayIQ">code</a>
 </p>
 
 <p align="center">
-  Computer Engineering student, graduating 2028.<br/>
-  I build AI tools you can trust and products people enjoy using.
-</p>
-
-<br/>
-
-<p align="center">
-  <a href="https://judgetrust.vercel.app"><img src="assets/cards/judgetrust.png" width="49%" alt="JudgeTrust — tests LLM answers and the LLM judges grading them"/></a>
-  <a href="https://stay-iq-five.vercel.app"><img src="assets/cards/stayiq.png" width="49%" alt="StayIQ — AI hospitality platform"/></a>
+  <a href="https://github.com/pragatiii27/nmc-kumbh-management-system"><img src="assets/cards/nmc.svg" width="49%" alt="NMC Kumbh 2027"/></a>
+  <a href="https://github.com/pragatiii27/kal-se-pakka"><img src="assets/cards/kalsepakka.svg" width="49%" alt="Kal Se Pakka"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/pragatiii27/nmc-kumbh-management-system"><img src="assets/cards/nmc.png" width="49%" alt="NMC Kumbh 2027 — tender and infrastructure management"/></a>
-  <a href="https://krishisaathi-jbro.onrender.com/"><img src="assets/cards/krishisaathi.png" width="49%" alt="KrishiSaathi — crop advice in English, Hindi and Marathi"/></a>
+  <a href="https://nmc-kumbh-management-system-1.onrender.com">NMC Kumbh live</a> · <a href="https://github.com/pragatiii27/nmc-kumbh-management-system">code</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://github.com/pragatiii27/kal-se-pakka">Kal Se Pakka code</a>
 </p>
-<p align="center">
-  <a href="https://github.com/pragatiii27/kal-se-pakka"><img src="assets/cards/kalsepakka.png" width="49%" alt="Kal Se Pakka — max-heap task manager"/></a>
-  <a href="https://luna-mypersonalspace.vercel.app"><img src="assets/cards/luna.png" width="49%" alt="Luna — calm planner and journal"/></a>
-</p>
-
-<p align="center"><sub>Cards with <b>LIVE</b> open the running app. Code for each one is in my repositories.</sub></p>
-
-<br/>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,ts,js,java,react,nextjs,nodejs,express,fastapi,postgres,supabase,prisma,tailwind,threejs,git,vercel&perline=8" alt="Python, TypeScript, JavaScript, Java, React, Next.js, Node.js, Express, FastAPI, PostgreSQL, Supabase, Prisma, Tailwind, Three.js, Git, Vercel"/>
+  <a href="https://github.com/pragatiii27/KrishiSaathi"><img src="assets/cards/krishisaathi.svg" width="49%" alt="KrishiSaathi"/></a>
+  <a href="https://github.com/pragatiii27/Luna"><img src="assets/cards/luna.svg" width="49%" alt="Luna"/></a>
 </p>
+<p align="center">
+  <a href="https://krishisaathi-jbro.onrender.com/">KrishiSaathi live</a> · <a href="https://github.com/pragatiii27/KrishiSaathi">code</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://luna-mypersonalspace.vercel.app">Luna live</a> · <a href="https://github.com/pragatiii27/Luna">code</a>
+</p>
+
+<p align="center"><sub>Also: <a href="https://github.com/pragatiii27/Leet2Git">Leet2Git</a>, a Chrome extension that pushes my accepted LeetCode solutions to <a href="https://github.com/pragatiii27/LeetCode">this repo</a>.</sub></p>
+
+<img src="assets/title-activity.svg" width="100%" alt="Activity"/>
+
+<p align="center"><img src="assets/stats/activity.svg" width="100%" alt="GitHub contribution calendar and activity numbers"/></p>
+<p align="center"><img src="assets/stats/languages.svg" width="100%" alt="Languages across my public repositories"/></p>
+
+<img src="assets/title-now.svg" width="100%" alt="Right now"/>
+
+<p align="center"><img src="assets/now.svg" width="100%" alt="Building JudgeTrust; practising DSA in Java; exploring Three.js; shipping full-stack apps to Vercel and Render."/></p>
